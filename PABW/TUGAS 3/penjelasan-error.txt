@@ -1,0 +1,93 @@
+PENJELASAN ERROR TUGAS 3
+
+Program ini punya beberapa bagian: index.php sebagai dashboard,
+form-daftar.php untuk mengisi data, proses-pendaftaran-2.php untuk menyimpan
+data, koneksi.php untuk koneksi ke database, dan calon_siswa.sql untuk membuat
+tabelnya.
+
+ERROR YANG DITEMUKAN DI KODE CONTOH
+
+1. Tanda $ kurang pada variabel sekolah
+   Di contoh tertulis:
+       sekolah = $_POST['sekolah_asal'];
+
+   Saat dijalankan, PHP menampilkan:
+       Parse error: syntax error, unexpected token "="
+
+   Di PHP, nama variabel harus diawali tanda $. Karena tanda itu tidak ada,
+   PHP berhenti membaca program. Penulisannya diperbaiki menjadi:
+       $sekolah_asal = trim($_POST['sekolah_asal'] ?? '');
+
+2. Nama variabel sekolah tidak sama
+   Di query, contoh memakai $sekolah, sementara nama input form-nya
+   sekolah_asal. Kalau kesalahan nomor 1 sudah dibetulkan, $sekolah tetap
+   belum punya nilai. PHP bisa menampilkan "Undefined variable $sekolah".
+   Akibatnya, data sekolah asal bisa kosong dan ditolak oleh database karena
+   kolom sekolah_asal tidak boleh kosong. Saya samakan namanya menjadi
+   $sekolah_asal.
+
+3. Jenis kelamin belum tentu dipilih
+   Kode contoh langsung membaca $_POST['jenis_kelamin']. Kalau pengguna tidak
+   memilih radio button, PHP 8 bisa menampilkan "Undefined array key
+   jenis_kelamin". Di PHP versi lama, pesan yang mirip biasanya "Undefined
+   index". Pilihan jenis kelamin sekarang diwajibkan di form dan nilainya juga
+   diperiksa lagi di PHP.
+
+4. Halaman tujuan setelah daftar tidak ada
+   Contoh mengarahkan pengguna ke index.php, tetapi file itu tidak ada di
+   daftar tugas. Jadi, setelah daftar, browser bisa menampilkan halaman
+   "404 Not Found". Saya tambahkan index.php sebagai dashboard, lalu setelah
+   pendaftaran berhasil pengguna diarahkan ke sana.
+
+5. Database atau tabel belum dibuat
+   Kalau database belum ada, MySQL dapat menampilkan "Unknown database
+   'pendaftaran_siswa'". Kalau belum memilih database, biasanya muncul
+   "No database selected". Kalau tabel belum ada, pesannya bisa berupa
+   "Table 'pendaftaran_siswa.calon_siswa' doesn't exist". File SQL sekarang
+   membuat database, memilihnya, lalu membuat tabel calon_siswa.
+
+6. Password database tidak cocok
+   Kode contoh memakai password root "12345". Kalau password MySQL di komputer
+   berbeda, koneksi bisa gagal dan muncul pesan seperti "Access denied for
+   user 'root'@'localhost'". Di XAMPP lokal, password root sering kali kosong,
+   tapi pengaturannya bisa berbeda. Nilai koneksi di koneksi.php bisa
+   disesuaikan dengan konfigurasi masing-masing.
+
+7. Data form dimasukkan langsung ke query
+   Cara di contoh bisa membuat query error kalau isian mengandung tanda kutip.
+   Cara itu juga berisiko terhadap SQL injection. Di versi yang diperbaiki,
+   query memakai prepared statement dan nilai form diperiksa dulu.
+
+8. Penulisan DOCTYPE kurang tepat
+   Contoh menulis <DOCTYPE >. Ini bukan error PHP, tetapi deklarasi HTML-nya
+   tidak lengkap dan browser bisa menampilkan halaman dalam mode kompatibilitas.
+   Penulisan yang benar adalah <!DOCTYPE html>.
+
+CATATAN TAMBAHAN
+
+Kata VALUE di query contoh bukan penyebab error tersendiri di MySQL yang
+digunakan. Namun, saya memakai VALUES karena itu bentuk yang lebih umum.
+Pesan error database juga bisa sedikit berbeda tergantung versi PHP/MySQL dan
+pengaturan komputer.
+
+HASIL COBA PROGRAM VERSI AWAL
+
+- Tiga file PHP yang dibuat lebih dulu sudah diperiksa dan tidak ada kesalahan
+  sintaks. Dashboard index.php ditambahkan setelah pengujian tersebut.
+- Kesalahan tanda $ pada variabel sekolah sudah dicoba dan menghasilkan pesan
+  parse error seperti yang dijelaskan di atas.
+- Form berhasil dibuka dan dikirim lewat browser lokal.
+- Untuk mencoba penyimpanan, MySQL dinyalakan sementara dan skrip SQL dimasukkan
+  ke database uji terpisah. Data berhasil disimpan. Database uji tersebut
+  kemudian dihapus; database tugas tidak diubah. Pengujian ini dilakukan
+  sebelum dashboard ditambahkan.
+
+CARA MENJALANKAN DI XAMPP
+
+1. Nyalakan Apache dan MySQL di XAMPP Control Panel.
+2. Buka phpMyAdmin, lalu impor file calon_siswa.sql.
+3. Buka http://localhost/PABW/TUGAS%203/index.php untuk melihat dashboard.
+4. Tekan Pendaftar baru, isi semua kolom, lalu klik Daftar. Kalau berhasil,
+   data tersimpan dan dashboard menampilkan pesan berhasil.
+5. Kalau password MySQL di komputer tidak kosong, sesuaikan DB_PASSWORD dengan
+   password yang digunakan.
