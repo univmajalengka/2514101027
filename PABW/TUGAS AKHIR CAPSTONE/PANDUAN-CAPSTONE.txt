@@ -1,0 +1,19 @@
+﻿PANDUAN FOLDER TUGAS AKHIR CAPSTONE
+
+FILE WEBSITE
+index.php adalah halaman utama. db.php menangani koneksi database, script.js menangani interaksi halaman, dan style.css mengatur tampilan.
+Foto dokumentasi berada di folder yang sama dengan index.php karena dipakai langsung oleh halaman website.
+
+FILE DATABASE
+database.sql digunakan untuk database lokal XAMPP. File ini membuat database pictniq_capstone.
+database-hosting.sql digunakan untuk database hosting. Pilih database hosting yang sudah dibuat sebelum mengimpor file ini.
+
+KONFIGURASI KONEKSI
+Untuk website hosting, db.config.php berada di folder website pada File Manager dan diisi memakai data MySQL dari panel hosting.
+.gitignore mengabaikan db.config.php agar kredensial tidak ikut terunggah ke GitHub.
+
+LINK
+LINK\hosting.txt menyimpan link website hosting.
+LINK\youtube.txt menyimpan link video YouTube.
+
+Nama database hosting saat ini: if0_43763649_pictniq_capstone
