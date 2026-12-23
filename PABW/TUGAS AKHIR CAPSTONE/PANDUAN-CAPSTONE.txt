@@ -16,4 +16,3 @@ LINK
 LINK\hosting.txt menyimpan link website hosting.
 LINK\youtube.txt menyimpan link video YouTube.
 
-Nama database hosting saat ini: if0_43763649_pictniq_capstone
